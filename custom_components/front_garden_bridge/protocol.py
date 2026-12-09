@@ -8,10 +8,10 @@ from pyrainbird.encryption import decrypt, encrypt
 from pyrainbird.testing.device import FakeRainbirdDevice
 
 
-def application(password, zone):
+def application(password, controller):
     device = FakeRainbirdDevice()
     device.set_model("ESP-TM2")
-    device.stations = {1}
+    device.stations = set(range(1, 9))
 
     async def dispatch(method, params):
         if method == "getWifiParams":
@@ -20,15 +20,12 @@ def application(password, zone):
             raise ValueError("Unsupported method")
         data = params["data"].upper()
         frame = bytes.fromhex(data)
-        if frame[:3] == bytes.fromhex("390001") and len(frame) == 4:
-            await zone.start(frame[3])
+        if len(frame) == 4 and frame[:2] == bytes.fromhex("3900"):
+            await controller.start(frame[2], frame[3])
         elif data == "40":
-            await zone.stop()
+            await controller.stop()
         elif data == "3F00":
-            state = zone.relay.state()
-            if state is None:
-                raise RuntimeError("Relay state unavailable")
-            return {"data": "BF0001000000" if state else "BF0000000000"}
+            return {"data": f"BF00{controller.mask():02X}000000"}
         elif data not in {"02", "0300", "05", "36", "3E"}:
             return {"data": "00" + data[:2] + "00"}
         return {"data": device.handlers[data[:2]](data)}

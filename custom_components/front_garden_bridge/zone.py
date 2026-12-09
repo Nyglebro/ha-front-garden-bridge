@@ -8,9 +8,10 @@ MAX_SECONDS = 15 * 60
 
 
 class Zone:
-    def __init__(self, relay, clock=monotonic):
+    def __init__(self, relay, clock=monotonic, maximum_minutes=15):
         self.relay = relay
         self.clock = clock
+        self.maximum_seconds = min(MAX_SECONDS, maximum_minutes * 60)
         self.lock = asyncio.Lock()
         self.deadline = None
         self.needs_off = True
@@ -42,7 +43,7 @@ class Zone:
                 raise RuntimeError("Previous run lost relay confirmation")
             if self.relay.state() is not False:
                 raise RuntimeError("Relay must be available and off before starting")
-            self.deadline = self.clock() + min(minutes * 60, MAX_SECONDS)
+            self.deadline = self.clock() + min(minutes * 60, self.maximum_seconds)
             try:
                 await self.relay.set(True)
             except BaseException:

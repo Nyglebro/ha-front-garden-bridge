@@ -1,1 +1,38 @@
-{"config":{"step":{"user":{"title":"Connect Front Garden to ELAN","description":"Use the existing virtual Rain Bird controller password. This dedicates KMtronic relay 2 to Front Garden and sends OFF at startup.","data":{"password":"Existing simulator password"}}},"abort":{"already_configured":"Front Garden is already configured."}}}
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Front Garden to ELAN",
+        "description": "Use the existing Rain Bird password. Startup sends OFF to the assigned irrigation relays (initially 2, 1 and 3).",
+        "data": {
+          "password": "Existing simulator password"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Front Garden is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Select a watering zone",
+        "data": {
+          "station": "Zone"
+        }
+      },
+      "edit": {
+        "title": "Configure zone",
+        "description": "Saving reloads the bridge and stops watering. The name labels this configuration screen.",
+        "data": {
+          "name": "Zone name",
+          "channel": "KMtronic relay",
+          "minutes": "Maximum runtime (minutes)"
+        }
+      }
+    },
+    "error": {
+      "duplicate": "This relay is already assigned to another zone."
+    }
+  }
+}
