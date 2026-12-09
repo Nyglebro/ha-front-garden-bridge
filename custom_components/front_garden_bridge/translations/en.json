@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"Connect Front Garden to ELAN","description":"Use the existing virtual Rain Bird controller password. This dedicates KMtronic relay 2 to Front Garden and sends OFF at startup.","data":{"password":"Existing simulator password"}}},"abort":{"already_configured":"Front Garden is already configured."}}}
