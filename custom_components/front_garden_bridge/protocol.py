@@ -28,7 +28,12 @@ def application(password, controller):
             return {"data": f"BF00{controller.mask():02X}000000"}
         elif data not in {"02", "0300", "05", "36", "3E"}:
             return {"data": "00" + data[:2] + "00"}
-        return {"data": device.handlers[data[:2]](data)}
+        # pyrainbird 6.6 exposes handlers; 6.10 uses handle_sip instead.
+        if hasattr(device, "handle_sip"):
+            response = device.handle_sip(data)
+        else:
+            response = device.handlers[data[:2]](data)
+        return {"data": response}
 
     async def handle(request):
         body = await request.read()

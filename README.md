@@ -1,6 +1,6 @@
 # Front Garden Irrigation Bridge
 
-Version 0.2.0 exposes eight Rain Bird stations to ELAN through Home Assistant Core 2026.11.2. It keeps the original controller identity, password and Zone 1 assignment.
+Version 0.2.1 exposes eight Rain Bird stations to ELAN through Home Assistant Core 2026.11.2. It keeps the original controller identity, password and Zone 1 assignment.
 
 | ELAN station | Name | KMtronic channel |
 |---|---|---|
@@ -18,3 +18,7 @@ Add this GitHub repository as an **Integration** in HACS custom repositories. Do
 Under the bridge entry choose **Configure**, select a station, then set its name, relay and maximum duration. Choose Unassigned to reserve a spare. Save while idle because reconfiguration stops watering. Names label the bridge settings; Rain Bird reports numbered stations, so set their display names in ELAN as needed.
 
 Supervise a one-minute run and an early stop on each newly assigned valve and verify water flow. The cutoff relies on the host running and the relay responding. An independent hardware cutoff is required for a guaranteed physical limit.
+
+## Changes in 0.2.1
+
+Support both pyrainbird 6.6's handler dictionary and 6.10's `handle_sip` method. This prevents HTTP 400 responses during Rain Bird setup when the newer library is loaded. Existing bridge and Rain Bird entries can be kept when updating.
