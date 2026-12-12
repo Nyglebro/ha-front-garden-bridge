@@ -4,7 +4,7 @@
   "version": "0.2.1",
   "config_flow": true,
   "requirements": [
-    "pyrainbird==6.6.0"
+    "pyrainbird==6.10.0"
   ],
   "codeowners": [
     "@Nyglebro"
